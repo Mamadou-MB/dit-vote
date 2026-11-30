@@ -1,0 +1,4 @@
+{% load ui %}{% if page.paginator.num_pages > 1 %}<div class="d-flex justify-content-between align-items-center mt-3 muted">
+<span>{{ page.paginator.count }} résultat{{ page.paginator.count|pluralize }}</span>
+<span class="d-flex gap-2 align-items-center">{% if page.has_previous %}<a class="btn btn-outline btn-sm" href="{% page_url page.previous_page_number %}">Précédent</a>{% endif %}
+Page {{ page.number }} sur {{ page.paginator.num_pages }}{% if page.has_next %}<a class="btn btn-outline btn-sm" href="{% page_url page.next_page_number %}">Suivant</a>{% endif %}</span></div>{% endif %}

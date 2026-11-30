@@ -1,0 +1,7 @@
+{% extends "administration/base_admin.html" %}{% block titre %}{{ titre }}{% endblock %}
+{% block content %}<div class="row"><div class="col-lg-7"><div class="card pad mt-2"><p class="muted">{{ sous_titre }}</p>
+  <form method="post" novalidate>{% csrf_token %}{{ form.non_field_errors }}<div class="row">
+    {% for f in form %}<div class="{% if f.name == 'email' or f.name == 'nom_liste' or f.name == 'filiere' %}col-12{% else %}col-md-6{% endif %}">{% include "partials/champ.html" %}</div>{% endfor %}</div>
+    <div class="alert alert-info">Un mot de passe temporaire est généré et affiché une seule fois. La personne devra le changer à sa première connexion.</div>
+    <div class="d-flex gap-2 flex-wrap"><button class="btn btn-primary">{{ bouton }}</button><a class="btn btn-outline" href="{% url retour %}">Annuler</a>{% if lien_import %}<a class="btn btn-outline ms-auto" href="{% url 'adm:electeurs_import' %}">Importer un fichier CSV</a>{% endif %}</div>
+  </form></div></div></div>{% endblock %}

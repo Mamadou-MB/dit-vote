@@ -1,0 +1,11 @@
+{% extends "administration/base_admin.html" %}{% block titre %}{% if nouvelle %}Nouvelle élection{% else %}Calendrier de l’élection{% endif %}{% endblock %}
+{% block actions %}{% if not nouvelle and election %}<a class="btn btn-outline" href="{% url 'adm:election_nouvelle' %}">Créer une nouvelle élection</a>{% endif %}{% endblock %}
+{% block content %}<div class="row"><div class="col-lg-7"><div class="card pad mt-2">
+  {% if verrou %}<div class="alert alert-warning">Des votes ont déjà été enregistrés : le calendrier ne peut plus être modifié.</div>{% endif %}
+  <p class="muted">Les phases (campagne, validation des programmes, vote, résultats) s’enchaînent automatiquement selon ces dates.</p>
+  <form method="post" novalidate>{% csrf_token %}{{ form.non_field_errors }}
+    {% include "partials/champ.html" with f=form.nom %}
+    <div class="row"><div class="col-md-6">{% include "partials/champ.html" with f=form.campagne_debut %}</div><div class="col-md-6">{% include "partials/champ.html" with f=form.campagne_fin %}</div>
+    <div class="col-md-6">{% include "partials/champ.html" with f=form.vote_debut %}</div><div class="col-md-6">{% include "partials/champ.html" with f=form.vote_fin %}</div></div>
+    {% if not verrou %}<button class="btn btn-primary">Enregistrer</button> <a class="btn btn-outline" href="{% url 'adm:tableau' %}">Annuler</a>{% endif %}
+  </form></div></div></div>{% endblock %}

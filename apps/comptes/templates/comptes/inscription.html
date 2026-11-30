@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Créer un compte - {{ plateforme }}{% endblock %}{% block content %}
+<div class="row justify-content-center py-4"><div class="col-lg-7"><div class="card pad">
+  <h1 class="h3">Créer un compte</h1>
+  <p class="muted">Votre demande sera examinée par l’administration. Vous pourrez voter et suivre les résultats dès qu’elle sera approuvée.</p>
+  <form method="post" novalidate>{% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="mb-3"><div class="form-label">{{ form.type_compte.label }}</div>
+      {% for r in form.type_compte %}<label class="option">{{ r.tag }}<span class="radio"></span><span class="t">{{ r.choice_label }}</span></label>{% endfor %}{{ form.type_compte.errors }}</div>
+    <div class="row"><div class="col-md-6">{% include "partials/champ.html" with f=form.first_name %}</div><div class="col-md-6">{% include "partials/champ.html" with f=form.last_name %}</div></div>
+    <div class="row"><div class="col-md-6">{% include "partials/champ.html" with f=form.matricule %}</div><div class="col-md-6">{% include "partials/champ.html" with f=form.filiere %}</div></div>
+    {% include "partials/champ.html" with f=form.email %}
+    {% include "partials/champ.html" with f=form.nom_liste %}
+    <div class="row"><div class="col-md-6">{% include "partials/champ.html" with f=form.password1 %}</div><div class="col-md-6">{% include "partials/champ.html" with f=form.password2 %}</div></div>
+    <button class="btn btn-primary mt-2">Envoyer ma demande</button> <a class="btn btn-outline mt-2" href="{% url 'login' %}">Retour à la connexion</a>
+  </form></div></div></div>
+{% endblock %}

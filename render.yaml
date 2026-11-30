@@ -1,0 +1,43 @@
+# ---------------------------------------------------------
+# Render – déploiement de DIT Vote (bde), hébergeur GRATUIT (plan free).
+#   New -> Blueprint sur ce dépôt. Base PostgreSQL free incluse.
+# ---------------------------------------------------------
+services:
+  - type: web
+    name: dit-vote
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: frankfurt
+    healthCheckPath: /connexion/
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.production
+      - key: DJANGO_SECRET_KEY
+        generateValue: true            # clé longue aléatoire
+      - key: ALLOWED_HOSTS
+        value: .onrender.com           # sous-domaine Render ; ajouter votre domaine
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://*.onrender.com
+      - key: ADMIN_URL
+        value: gestion-xyz123/         # URL d'administration secrète
+      - key: DB_NAME
+        fromDatabase: { name: dit-vote-db, property: name }
+      - key: DB_USER
+        fromDatabase: { name: dit-vote-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: dit-vote-db, property: password }
+      - key: DB_HOST
+        fromDatabase: { name: dit-vote-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: dit-vote-db, property: port }
+      # Médias persistants (logos/PDF) : disque payant ou S3 ; voir README.
+      # - key: AWS_STORAGE_BUCKET_NAME
+      #   value: votre-bucket
+
+databases:
+  - name: dit-vote-db
+    plan: free
+
+# Après le 1er déploiement (one-off), créer l'administrateur :
+#   python manage.py creer_admin MON-IDENTIFIANT --prenom Prénom --nom Nom --email moi@dit.sn

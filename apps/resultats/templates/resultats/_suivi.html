@@ -1,0 +1,25 @@
+<div {% if s.phase == 'vote' or s.apercu %}data-suivi-url="{% url 'resultats:donnees' %}" data-phase="{{ s.phase }}"{% endif %}>
+{% if s.phase == 'clos' and s.gagnant_nom %}<div class="card pad mb-3 text-center"><div class="small-caps">Proclamation</div><h2 class="h3 mt-1 mb-0">La liste {{ s.gagnant_nom }} remporte le scrutin</h2></div>
+{% elif s.phase == 'clos' and s.egalite %}<div class="alert alert-warning">Égalité entre les deux premières listes : un second tour ou un arbitrage est nécessaire.</div>{% endif %}
+<p class="muted">Phase actuelle : <b style="color:var(--navy)">{{ phase_label }}</b>{% if s.phase == 'vote' %} - actualisé à <span data-bind="maj">-</span>{% endif %}</p>
+<div class="kpis">
+  <div class="kpi"><div class="lbl">Inscrits</div><div class="val" data-bind="inscrits">{{ s.inscrits }}</div></div>
+  <div class="kpi"><div class="lbl">Ont voté</div><div class="val" data-bind="votants">{{ s.votants }}</div></div>
+  <div class="kpi"><div class="lbl">Abstention</div><div class="val" data-bind="abstention">{{ s.abstention }}</div></div>
+  <div class="kpi"><div class="lbl">Participation</div><div class="val"><span data-bind="taux">{{ s.taux }}</span><small> %</small></div></div></div>
+<div class="row g-3 mt-1">
+  <div class="col-lg-4"><div class="card pad h-100"><div class="small-caps text-center mb-3">Taux de participation</div>
+    <div class="ring"><svg viewBox="0 0 220 220"><circle class="track" cx="110" cy="110" r="90" fill="none" stroke-width="16"/><circle class="fill" cx="110" cy="110" r="90" fill="none" stroke-width="16" data-ring="{{ s.taux|stringformat:'s' }}" style="stroke-dasharray:565;stroke-dashoffset:565"/></svg>
+      <div class="center"><b>{{ s.taux }} %</b><span>{{ s.votants }} sur {{ s.inscrits }}</span></div></div></div></div>
+  <div class="col-lg-8"><div class="card pad h-100"><div class="small-caps mb-3">Participation par filière</div>
+    {% for f in s.par_filiere %}<div class="rbar" data-filiere="{{ f.nom }}"><div class="top"><span class="name">{{ f.nom }}</span><span class="num"><b>{{ f.votants }}</b> sur {{ f.inscrits }} ({{ f.taux }} %)</span></div><div class="bar-track"><i data-width="{{ f.taux|stringformat:'s' }}"></i></div></div>
+    {% empty %}<p class="muted mb-0">Aucun électeur inscrit.</p>{% endfor %}</div></div></div>
+<section class="section"><h2>Résultats par liste</h2>
+{% if s.visible %}
+  {% if s.apercu %}<div class="alert alert-warning">Aperçu confidentiel réservé à l’administration. Les résultats ne seront publics qu’à la clôture du scrutin.</div>{% endif %}
+  <div class="card pad"><div class="d-flex justify-content-between muted mb-3"><span>{{ s.total }} bulletin{{ s.total|pluralize }}</span><span>{% if s.phase == 'clos' %}Résultats officiels{% else %}Résultats provisoires{% endif %}</span></div>
+  {% for l in s.lignes %}<div class="rbar {% if l.blanc %}blanc{% endif %} {% if l.cle == s.gagnant %}gagnant{% endif %}" data-ligne="{{ l.cle }}"><div class="top"><span class="name">{{ l.nom }}{% if l.cle == s.gagnant %} (élue){% endif %}</span><span class="num"><b>{{ l.n }}</b> voix ({{ l.pct }} %)</span></div><div class="bar-track"><i data-width="{{ l.pct|stringformat:'s' }}"></i></div></div>{% endfor %}</div>
+{% else %}
+  <div class="card pad text-center"><h3 class="h5">Les résultats seront publiés à la clôture du scrutin</h3><p class="muted">Pour garantir l’équité du vote, le décompte par liste n’est dévoilé qu’une fois le vote terminé.</p>
+  {% if echeance %}<div class="d-flex justify-content-center"><div class="countdown dark" data-countdown="{{ echeance.1|date:'c' }}"><div class="u"><b data-u="d">00</b><span>jours</span></div><div class="u"><b data-u="h">00</b><span>heures</span></div><div class="u"><b data-u="m">00</b><span>min</span></div><div class="u"><b data-u="s">00</b><span>sec</span></div></div></div><p class="muted mt-2 mb-0">{{ echeance.0 }} : {{ echeance.1|date:"l j F Y à H:i" }}</p>{% endif %}</div>
+{% endif %}</section></div>

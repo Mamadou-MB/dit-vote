@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<div class="row justify-content-center py-5"><div class="col-lg-7"><div class="card pad">
+  {% if compte.statut == 'refuse' %}
+    <h1 class="h3">Votre demande n’a pas été acceptée</h1>
+    {% if compte.motif_refus %}<p>Motif : {{ compte.motif_refus }}</p>{% endif %}
+    <p class="muted mb-0">Rapprochez-vous de l’administration du BDE pour plus d’informations.</p>
+  {% else %}
+    <h1 class="h3">Votre compte est en attente de validation</h1>
+    <p>Bonjour {{ compte.nom_complet }}, votre demande a bien été reçue. Un administrateur doit l’approuver avant que vous puissiez voter, consulter les candidats et suivre les résultats.</p>
+    <p class="muted mb-0">Revenez plus tard : il suffit de vous reconnecter.</p>
+  {% endif %}
+  <form method="post" action="{% url 'logout' %}" class="mt-4">{% csrf_token %}<button class="btn btn-outline">Se déconnecter</button></form>
+</div></div></div>
+{% endblock %}

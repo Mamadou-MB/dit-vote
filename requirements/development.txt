@@ -1,0 +1,4 @@
+-r base.txt
+flake8
+black
+pip-audit

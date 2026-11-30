@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% block content %}
+{% if not election %}
+<div class="card pad text-center my-5"><h1 class="h3">Aucune élection n’est ouverte</h1>
+<p class="muted mb-0">{% if user.role == 'admin' %}<a href="{% url 'adm:election' %}">Créer l’élection</a>{% else %}Revenez bientôt.{% endif %}</p></div>
+{% else %}
+<section class="hero mt-4"><div class="row g-4 align-items-center">
+  <div class="col-lg-7">
+    <div class="small-caps">{{ institution }}</div>
+    <h1 class="mt-1">{{ election.nom }}</h1>
+    <p class="mb-3">Phase actuelle : <b>{{ phase_label }}</b></p>
+    {% if user.role == 'etudiant' %}<p class="mb-3">{% if inscrit %}{% if inscrit.a_voter %}Vous avez voté. Merci pour votre participation.{% else %}Vous êtes inscrit(e) sur la liste électorale.{% endif %}{% else %}Vous n’êtes pas inscrit(e) sur la liste électorale de cette élection.{% endif %}</p>{% endif %}
+    <div class="d-flex flex-wrap gap-2">
+      {% if user.role == 'etudiant' and phase == 'vote' and inscrit and not inscrit.a_voter %}<a class="btn btn-primary btn-lg" href="{% url 'vote:bulletin' %}">Voter maintenant</a>{% endif %}
+      {% if user.role == 'directeur' %}<a class="btn btn-primary btn-lg" href="{% url 'campagnes:ma_liste' %}">Gérer ma liste</a>{% endif %}
+      {% if user.role == 'admin' %}<a class="btn btn-primary btn-lg" href="{% url 'adm:tableau' %}">Retour à l’administration</a>{% endif %}
+      <a class="btn btn-outline btn-lg" href="{% url 'campagnes:liste' %}">Voir les candidats</a>
+      <a class="btn btn-outline btn-lg" href="{% url 'resultats:index' %}">Suivre le scrutin</a>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    {% if echeance %}<div class="small-caps mb-2">{{ echeance.0 }}</div>
+      <div class="countdown" data-countdown="{{ echeance.1|date:'c' }}"><div class="u"><b data-u="d">00</b><span>jours</span></div><div class="u"><b data-u="h">00</b><span>heures</span></div><div class="u"><b data-u="m">00</b><span>min</span></div><div class="u"><b data-u="s">00</b><span>sec</span></div></div>
+      <p class="mt-2 mb-0">{{ echeance.1|date:"l j F Y à H:i" }}</p>
+    {% else %}<h2 class="h4">Le scrutin est clos</h2><p class="mb-0">Les résultats sont publiés dans la rubrique Résultats.</p>{% endif %}
+  </div>
+</div></section>
+
+{% if ma_candidature %}<div class="card pad mt-3"><div class="card-title-line mb-0"><div><b>Ma liste : {{ ma_candidature.nom }}</b><br><span class="muted">Programme : {{ ma_candidature.programme.get_statut_display }}{% if ma_candidature.programme.motif_rejet %} - motif : {{ ma_candidature.programme.motif_rejet }}{% endif %}</span></div><a class="btn btn-outline" href="{% url 'campagnes:ma_liste' %}">Modifier</a></div></div>{% endif %}
+
+<section class="section"><h2>Calendrier du scrutin</h2>{% include "partials/frise.html" %}</section>
+<section class="section"><h2>Participation</h2><div class="kpis">
+  <div class="kpi"><div class="lbl">Inscrits</div><div class="val">{{ inscrits }}</div></div>
+  <div class="kpi"><div class="lbl">Ont voté</div><div class="val">{{ votants }}</div></div>
+  <div class="kpi"><div class="lbl">Participation</div><div class="val">{{ taux }}<small> %</small></div></div>
+  <div class="kpi"><div class="lbl">Listes en lice</div><div class="val">{{ candidatures|length }}</div></div></div></section>
+<section class="section"><h2>Les listes candidates</h2><div class="row g-3">
+  {% for c in candidatures %}<div class="col-md-6 col-lg-4"><a class="card liste-card" href="{% url 'campagnes:detail' c.pk %}">
+    <div class="d-flex gap-3 align-items-center mb-2">{% include "partials/logo.html" with c=c taille="" %}<div><h3>{{ c.nom }}</h3><div class="slogan">{{ c.slogan }}</div></div></div>
+    <p class="muted mb-0">{{ c.programme.resume|truncatechars:140 }}</p></a></div>
+  {% empty %}<div class="col-12"><div class="card pad muted">Aucun programme n’a encore été validé.</div></div>{% endfor %}</div></section>
+{% endif %}
+{% endblock %}

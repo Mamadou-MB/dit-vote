@@ -1,0 +1,3 @@
+{% extends "administration/base_admin.html" %}{% block titre %}Suivi et résultats{% endblock %}
+{% block actions %}{% if election %}<a class="btn btn-outline" href="{% url 'adm:export_resultats' %}">Exporter en CSV</a><a class="btn btn-outline" href="{% url 'adm:proces_verbal' %}" target="_blank">Procès-verbal</a>{% endif %}{% endblock %}
+{% block content %}{% if not election %}<div class="card pad mt-2 text-center">Aucune élection n’est configurée.</div>{% else %}<p class="muted">{{ election.nom }}</p>{% include "resultats/_suivi.html" %}{% endif %}{% endblock %}

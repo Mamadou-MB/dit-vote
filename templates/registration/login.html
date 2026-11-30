@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Connexion - {{ plateforme }}{% endblock %}{% block content %}
+<div class="login-wrap"><div class="row g-4 align-items-stretch py-4">
+  <div class="col-lg-6"><div class="login-side h-100 d-flex flex-column justify-content-center">
+    <div class="small-caps" style="color:rgba(255,255,255,.8)">{{ institution }}</div>
+    <h1 class="mt-2">Élections du Bureau des Étudiants</h1>
+    <p class="mb-3">Consultez les programmes des listes, votez en toute confidentialité et suivez le déroulement du scrutin.</p>
+    <ul class="ps-3 mb-0"><li>Un seul vote par étudiant inscrit</li><li>Un bulletin anonyme, sans lien avec votre identité</li><li>Une participation et des résultats publiés en toute transparence</li></ul>
+  </div></div>
+  <div class="col-lg-6"><div class="card pad">
+    <h2 class="h3 mb-1">Connexion</h2><p class="muted mb-4">Saisissez votre matricule et votre mot de passe.</p>
+    <form method="post" novalidate>{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+      <label class="form-label" for="id_username">Matricule</label>
+      <input type="text" name="username" id="id_username" class="form-control" autofocus autocomplete="username" required value="{{ form.username.value|default:'' }}">
+      <label class="form-label mt-3" for="id_password">Mot de passe</label>
+      <input type="password" name="password" id="id_password" class="form-control" autocomplete="current-password" required>
+      {% if form.errors %}<div class="alert alert-danger mt-3 mb-0">Matricule ou mot de passe incorrect.</div>{% endif %}
+      <button class="btn btn-primary w-100 mt-4">Se connecter</button>
+    </form>
+    <hr class="my-4"><p class="mb-0 muted">Pas encore de compte ? <a href="{% url 'inscription' %}">Faire une demande d’inscription</a>.<br>Mot de passe oublié ? Contactez l’administration du BDE.</p>
+  </div></div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,20 @@
+# ne pas envoyer dans l'image
+.git
+.gitignore
+.dockerignore
+Dockerfile
+render.yaml
+README.md
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+db.sqlite3
+media/
+staticfiles/
+static/css/custom.css
+static/css/custom.css.map
+.env
+_docs
+*.pdf
+desktop.ini

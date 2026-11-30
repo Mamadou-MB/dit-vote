@@ -1,0 +1,7 @@
+{% extends "administration/base_admin.html" %}{% block titre %}{{ titre }}{% endblock %}
+{% block content %}<div class="row"><div class="col-lg-7"><div class="card pad mt-2">
+  <p class="muted">{{ compte.nom_complet }} - {{ compte.get_role_display }}</p>
+  <div class="small-caps mb-1">Identifiant</div><div class="identifiant"><span>{{ compte.username }}</span><button type="button" class="btn btn-outline btn-sm" data-copy="{{ compte.username }}">Copier</button></div>
+  <div class="small-caps mt-3 mb-1">Mot de passe temporaire</div><div class="identifiant"><span>{{ mdp }}</span><button type="button" class="btn btn-outline btn-sm" data-copy="{{ mdp }}">Copier</button></div>
+  <div class="alert alert-warning mt-3">Ce mot de passe n’est affiché qu’une seule fois. Transmettez-le à la personne concernée : elle devra le remplacer à sa première connexion.</div>
+  <div><a class="btn btn-primary" href="{% url retour %}">Terminer</a></div></div></div></div>{% endblock %}

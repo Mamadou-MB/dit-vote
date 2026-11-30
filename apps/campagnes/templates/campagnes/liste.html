@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Candidats - {{ plateforme }}{% endblock %}{% block content %}
+<div class="page-head"><h1>Les candidats</h1><p>Lisez chaque programme avant de voter. Seuls les programmes validés par l’administration sont publiés.</p></div>
+<div class="row g-3">{% for c in candidatures %}<div class="col-md-6 col-xl-4"><a class="card liste-card" href="{% url 'campagnes:detail' c.pk %}">
+  <div class="d-flex gap-3 align-items-center mb-3">{% include "partials/logo.html" with c=c taille="" %}<div><h3>{{ c.nom }}</h3><div class="slogan">{{ c.slogan }}</div></div></div>
+  <p class="muted">{{ c.programme.resume|truncatechars:200 }}</p>
+  <div class="small-caps mb-1">{{ c.programme.liste_axes|length }} engagements</div>
+  <span>Lire le programme complet</span></a></div>
+{% empty %}<div class="col-12"><div class="card pad muted text-center">Aucun programme validé pour le moment.</div></div>{% endfor %}</div>
+{% endblock %}

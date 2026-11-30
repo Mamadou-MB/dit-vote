@@ -1,0 +1,13 @@
+{% extends "administration/base_admin.html" %}{% block titre %}Demandes d’inscription{% endblock %}
+{% block actions %}{% if vue == 'attente' and page.paginator.count %}<form method="post" action="{% url 'adm:demandes_etudiants_approuver' %}" data-confirm="Approuver tous les étudiants en attente et les inscrire sur la liste électorale ?" class="m-0">{% csrf_token %}<button class="btn btn-primary">Approuver tous les étudiants</button></form>{% endif %}{% endblock %}
+{% block content %}
+<p class="muted">Les personnes qui créent leur compte ne peuvent ni voter ni consulter les résultats tant que vous ne les avez pas approuvées. À l’approbation, un étudiant est inscrit automatiquement sur la liste électorale.</p>
+<div class="d-flex gap-2 mb-3"><a class="btn {% if vue == 'attente' %}btn-primary{% else %}btn-outline{% endif %}" href="?vue=attente">En attente</a><a class="btn {% if vue == 'refusees' %}btn-primary{% else %}btn-outline{% endif %}" href="?vue=refusees">Refusées</a></div>
+<div class="card"><div class="table-responsive"><table class="table table-hover"><thead><tr><th class="ps-3">Nom</th><th>Matricule</th><th>Type</th><th>Filière</th><th>E-mail</th><th>Demande</th><th class="text-end pe-3">Décision</th></tr></thead><tbody>
+{% for u in page %}<tr><td class="ps-3"><b>{{ u.last_name }} {{ u.first_name }}</b>{% if u.role == 'directeur' %}<br><span class="muted">Liste : {{ u.candidature.nom }}</span>{% endif %}{% if u.motif_refus %}<br><span class="statut-ko">Motif : {{ u.motif_refus }}</span>{% endif %}</td>
+  <td class="mono">{{ u.matricule }}</td><td>{{ u.get_role_display }}</td><td>{{ u.filiere|default:"-" }}</td><td>{{ u.email|default:"-" }}</td><td class="mono">{{ u.date_joined|date:"d/m/Y H:i" }}</td>
+  <td class="text-end pe-3"><div class="d-flex gap-2 justify-content-end align-items-start">
+    <form method="post" action="{% url 'adm:demande_approuver' u.pk %}" class="m-0">{% csrf_token %}<button class="btn btn-primary btn-sm">Approuver</button></form>
+    {% if vue == 'attente' %}<details><summary class="btn btn-danger-outline btn-sm">Refuser</summary><form method="post" action="{% url 'adm:demande_refuser' u.pk %}" class="mt-2 text-start" style="min-width:220px">{% csrf_token %}<input name="motif" class="form-control form-control-sm mb-2" placeholder="Motif (facultatif)"><button class="btn btn-danger-outline btn-sm">Confirmer le refus</button></form></details>{% endif %}</div></td></tr>
+{% empty %}<tr><td colspan="7" class="text-center muted py-4">{% if vue == 'attente' %}Aucune demande en attente.{% else %}Aucune demande refusée.{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% include "partials/pagination.html" %}{% endblock %}

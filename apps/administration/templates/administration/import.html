@@ -1,0 +1,21 @@
+{% extends "administration/base_admin.html" %}{% block titre %}Importer des électeurs{% endblock %}
+{% block actions %}<a class="btn btn-outline" href="{% url 'adm:electeurs' %}">Retour aux électeurs</a>{% endblock %}
+{% block content %}
+<div class="row g-3 mt-1"><div class="col-lg-5"><div class="card pad h-100"><h2 class="h5">Fichier CSV</h2>
+  <p class="muted">Colonnes attendues : <b>matricule</b>, <b>nom</b>, <b>prenom</b>, et facultativement <b>email</b> et <b>filiere</b>. Depuis Excel : « Enregistrer sous » puis « CSV UTF-8 ».</p>
+  <p><a href="{% url 'adm:import_modele' %}">Télécharger un fichier modèle</a></p>
+  <form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{{ form.non_field_errors }}
+    {% include "partials/champ.html" with f=form.fichier %}
+    <div class="mb-3"><label class="d-flex gap-2 align-items-start"><span>{{ form.simulation }}</span><span>{{ form.simulation.label }}</span></label></div>
+    <button class="btn btn-primary">Lancer</button></form>
+  <p class="helptext mt-3">Chaque étudiant reçoit un mot de passe temporaire aléatoire. Après un import réel, vous pouvez télécharger la liste des identifiants une seule fois.</p></div></div>
+<div class="col-lg-7"><div class="card pad h-100"><h2 class="h5">Rapport</h2>
+{% if not rapport %}<p class="muted mb-0">Le rapport s’affichera ici après le traitement du fichier.</p>{% else %}
+  <p>{% if rapport.simulation %}<b>Simulation :</b> rien n’a été enregistré.{% else %}<b>Import terminé.</b>{% endif %}</p>
+  <div class="kpis mb-3" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><div class="lbl">{% if rapport.simulation %}À créer{% else %}Créés{% endif %}</div><div class="val">{{ rapport.crees|length }}</div></div>
+    <div class="kpi"><div class="lbl">Déjà existants</div><div class="val">{{ rapport.ignores|length }}</div></div><div class="kpi"><div class="lbl">Erreurs</div><div class="val">{{ rapport.erreurs|length }}</div></div></div>
+  {% if not rapport.simulation and rapport.identifiants %}<div class="alert alert-warning">Téléchargez maintenant les identifiants : ils ne seront plus disponibles ensuite. <a class="btn btn-primary btn-sm ms-2" href="{% url 'adm:import_identifiants' %}">Télécharger les identifiants</a></div>{% endif %}
+  {% if rapport.erreurs %}<div class="small-caps mb-1">Lignes en erreur</div><ul>{% for n, msg in rapport.erreurs %}<li>Ligne {{ n }} : {{ msg }}</li>{% endfor %}</ul>{% endif %}
+  {% if rapport.ignores %}<div class="small-caps mb-1">Matricules déjà existants (ignorés)</div><p class="muted">{% for n, m in rapport.ignores %}{{ m }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  {% if rapport.simulation and rapport.crees and not rapport.erreurs %}<p class="mb-0">Le fichier est valide. Décochez « Simulation » puis relancez pour enregistrer.</p>{% endif %}{% endif %}</div></div></div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{
+  "name": "bde-vote-front",
+  "private": true,
+  "scripts": {
+    "build:css": "sass --load-path=node_modules --style=compressed scss/custom.scss static/css/custom.css",
+    "watch:css": "sass --load-path=node_modules --watch scss/custom.scss static/css/custom.css"
+  },
+  "dependencies": { "bootstrap": "^5.3.3" },
+  "devDependencies": { "sass": "^1.77.0" }
+}

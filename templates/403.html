@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="row justify-content-center py-5"><div class="col-lg-6"><div class="card pad text-center">
+  <div class="small-caps">Erreur 403</div><h1 class="h3 mt-2">Accès refusé</h1><p class="muted">Vous n’avez pas les droits nécessaires pour consulter cette page.</p>
+  <div><a class="btn btn-primary" href="{% url 'accueil' %}">Retour à l’accueil</a></div></div></div></div>
+{% endblock %}

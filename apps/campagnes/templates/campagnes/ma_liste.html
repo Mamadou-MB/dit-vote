@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Ma liste - {{ plateforme }}{% endblock %}{% block content %}
+{% if not cand %}<div class="card pad text-center my-5"><h1 class="h3">Aucune liste associée à votre compte</h1><p class="muted mb-0">Contactez l’administration du BDE.</p></div>
+{% else %}
+<div class="page-head"><h1>Ma liste : {{ cand.nom }}</h1>
+  <p>Programme : <b>{{ prog.get_statut_display }}</b>{% if prog.motif_rejet %} - motif du rejet : {{ prog.motif_rejet }}{% endif %}</p></div>
+<div class="row g-3">
+  <div class="col-lg-4"><div class="card pad"><h2 class="h5">Identité visuelle</h2>
+    <div class="mb-3">{% include "partials/logo.html" with c=cand taille="lg" %}</div>
+    <form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}<input type="hidden" name="action" value="identite">
+      {% include "partials/champ.html" with f=logo_form.logo %}{% include "partials/champ.html" with f=logo_form.slogan %}
+      <button class="btn btn-primary" {% if phase == 'vote' or phase == 'clos' %}disabled{% endif %}>Enregistrer</button>
+      {% if phase == 'vote' or phase == 'clos' %}<div class="helptext mt-2">Modification impossible une fois le vote ouvert.</div>{% endif %}</form></div></div>
+  <div class="col-lg-8"><div class="card pad"><h2 class="h5">Programme</h2>
+    {% if phase != 'campagne' %}<div class="alert alert-warning">Le programme n’est modifiable que pendant la période de campagne.</div>{% endif %}
+    <form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}<input type="hidden" name="action" value="programme">
+      {{ prog_form.non_field_errors }}
+      {% for f in prog_form %}{% include "partials/champ.html" %}{% endfor %}
+      <button class="btn btn-primary" {% if phase != 'campagne' %}disabled{% endif %}>Envoyer pour validation</button></form></div></div>
+</div>
+{% endif %}
+{% endblock %}

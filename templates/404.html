@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="row justify-content-center py-5"><div class="col-lg-6"><div class="card pad text-center">
+  <div class="small-caps">Erreur 404</div><h1 class="h3 mt-2">Page introuvable</h1><p class="muted">La page demandée n’existe pas ou a été déplacée.</p>
+  <div><a class="btn btn-primary" href="{% url 'accueil' %}">Retour à l’accueil</a></div></div></div></div>
+{% endblock %}

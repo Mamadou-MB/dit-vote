@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Mon bulletin - {{ plateforme }}{% endblock %}{% block content %}
+<div class="row justify-content-center py-4"><div class="col-lg-8">
+<div class="page-head"><div class="small-caps">{{ election.nom }}</div><h1>Mon bulletin de vote</h1></div>
+{% if not election or phase != 'vote' %}
+  <div class="card pad text-center"><h2 class="h4">Le vote n’est pas ouvert</h2><p class="muted mb-0">{% if echeance %}{{ echeance.0 }} : {{ echeance.1|date:"l j F Y à H:i" }}.{% else %}Le scrutin est clos.{% endif %}</p></div>
+{% elif not inscrit %}
+  <div class="card pad text-center"><h2 class="h4">Vous n’êtes pas sur la liste électorale</h2><p class="muted mb-0">Rapprochez-vous de l’administration du BDE.</p></div>
+{% elif inscrit.a_voter %}
+  <div class="card pad text-center"><h2 class="h4">Vous avez déjà voté</h2><p class="muted">Un seul bulletin par étudiant. Merci pour votre participation.</p><div><a class="btn btn-outline" href="{% url 'resultats:index' %}">Suivre le scrutin</a></div></div>
+{% else %}
+  <p class="muted">Choisissez une liste ou le vote blanc. Le vote est <b style="color:var(--navy)">anonyme et définitif</b>.</p>
+  <form method="post" data-confirm-vote>{% csrf_token %}
+    {% for c in candidatures %}<label class="option" for="c{{ c.pk }}"><input type="radio" name="choix" id="c{{ c.pk }}" value="{{ c.pk }}" data-label="{{ c.nom }}"><span class="radio"></span>
+      {% include "partials/logo.html" with c=c taille="sm" %}<div class="flex-grow-1"><div class="t">{{ c.nom }}</div><div class="s">{{ c.slogan|default:c.programme.resume|truncatechars:90 }}</div></div>
+      <a class="small" href="{% url 'campagnes:detail' c.pk %}" target="_blank" rel="noopener">Programme</a></label>{% endfor %}
+    <label class="option" for="blanc"><input type="radio" name="choix" id="blanc" value="blanc" data-label="Vote blanc"><span class="radio"></span><div><div class="t">Vote blanc</div><div class="s">Je ne souhaite choisir aucune liste.</div></div></label>
+    <div id="noChoice" class="alert alert-warning" hidden>Sélectionnez une option avant de confirmer.</div>
+    <button class="btn btn-primary btn-lg mt-2">Confirmer mon vote</button>
+  </form>
+  <dialog class="confirm" id="confirmDialog"><h2 class="h4">Confirmer votre choix</h2>
+    <p>Vous allez voter pour : <b id="confirmName"></b>.<br>Cette action est définitive.</p>
+    <div class="d-flex gap-2 justify-content-end mt-4"><button type="button" class="btn btn-outline" data-cancel>Modifier</button><button type="button" class="btn btn-primary" data-go>Confirmer</button></div></dialog>
+{% endif %}
+</div></div>{% endblock %}

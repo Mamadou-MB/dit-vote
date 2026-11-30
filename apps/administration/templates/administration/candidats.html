@@ -1,0 +1,11 @@
+{% extends "administration/base_admin.html" %}{% block titre %}Candidats{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{% url 'adm:candidat_nouveau' %}">Nouveau candidat</a>{% endblock %}
+{% block content %}
+<p class="muted">Les candidats peuvent aussi créer eux-mêmes leur compte : leur demande apparaît alors dans « Demandes d’inscription ». Chaque programme doit être validé avant d’être publié.</p>
+<div class="card"><div class="table-responsive"><table class="table table-hover"><thead><tr><th class="ps-3">Liste</th><th>Directeur de campagne</th><th>Compte</th><th>Programme</th><th class="text-end pe-3">Actions</th></tr></thead><tbody>
+{% for c in candidatures %}<tr><td class="ps-3"><div class="d-flex align-items-center gap-2">{% include "partials/logo.html" with c=c taille="sm" %}<div><b>{{ c.nom }}</b><br><span class="muted">{{ c.slogan }}</span></div></div></td>
+  <td>{{ c.directeur.nom_complet }}<br><span class="muted mono">{{ c.directeur.username }}</span></td>
+  <td>{% if c.directeur.statut == 'approuve' %}{% if c.directeur.is_active %}<span class="statut-ok">Approuvé</span>{% else %}<span class="statut-ko">Désactivé</span>{% endif %}{% elif c.directeur.statut == 'en_attente' %}<span class="statut-non">En attente</span>{% else %}<span class="statut-ko">Refusé</span>{% endif %}</td>
+  <td>{% if c.programme.statut == 'valide' %}<span class="statut-ok">{{ c.programme.get_statut_display }}</span>{% elif c.programme.statut == 'rejete' %}<span class="statut-ko">{{ c.programme.get_statut_display }}</span>{% else %}{{ c.programme.get_statut_display }}{% endif %}</td>
+  <td class="text-end pe-3"><a class="btn btn-outline btn-sm" href="{% url 'adm:candidat_detail' c.pk %}">{% if c.programme.statut == 'attente' %}Examiner{% else %}Ouvrir{% endif %}</a></td></tr>
+{% empty %}<tr><td colspan="5" class="text-center muted py-4">Aucun candidat pour le moment.</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

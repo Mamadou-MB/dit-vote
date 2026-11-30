@@ -1,0 +1,22 @@
+{% extends "administration/base_admin.html" %}{% block titre %}Tableau de bord{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{% url 'adm:candidat_nouveau' %}">Nouveau candidat</a><a class="btn btn-outline" href="{% url 'adm:electeur_nouveau' %}">Nouvel électeur</a><a class="btn btn-outline" href="{% url 'adm:electeurs_import' %}">Importer des électeurs</a>{% endblock %}
+{% block content %}
+{% if not election %}<div class="card pad mt-3"><h2 class="h4">Aucune élection n’est configurée</h2><p class="muted">Commencez par définir le nom et le calendrier de l’élection.</p><div><a class="btn btn-primary" href="{% url 'adm:election' %}">Créer l’élection</a></div></div>
+{% else %}
+<p class="muted">{{ election.nom }} - phase actuelle : <b style="color:var(--navy)">{{ phase_label }}</b>{% if echeance %} - {{ echeance.0|lower }} le {{ echeance.1|date:"j F Y à H:i" }}{% endif %}</p>
+{% if nb_demandes or prog_attente %}<div class="card pad mb-3"><div class="small-caps mb-2">À traiter</div>
+  {% if nb_demandes %}<div class="d-flex justify-content-between align-items-center py-1"><span><b>{{ nb_demandes }}</b> demande{{ nb_demandes|pluralize }} d’inscription en attente</span><a class="btn btn-primary btn-sm" href="{% url 'adm:demandes' %}">Examiner</a></div>{% endif %}
+  {% if prog_attente %}<div class="d-flex justify-content-between align-items-center py-1"><span><b>{{ prog_attente }}</b> programme{{ prog_attente|pluralize }} à valider</span><a class="btn btn-primary btn-sm" href="{% url 'adm:candidats' %}">Examiner</a></div>{% endif %}</div>{% endif %}
+<div class="kpis">
+  <div class="kpi"><div class="lbl">Électeurs inscrits</div><div class="val">{{ s.inscrits }}</div></div>
+  <div class="kpi"><div class="lbl">Ont voté</div><div class="val">{{ s.votants }}</div></div>
+  <div class="kpi"><div class="lbl">Participation</div><div class="val">{{ s.taux }}<small> %</small></div></div>
+  <div class="kpi"><div class="lbl">Listes candidates</div><div class="val">{{ nb_candidats }}</div></div></div>
+<section class="section"><h2>Calendrier</h2>{% include "partials/frise.html" %}</section>
+<div class="row g-3 section"><div class="col-lg-5"><div class="card pad h-100"><h2 class="h5">Comptes approuvés</h2>
+  <div class="d-flex justify-content-between py-1"><span>Étudiants</span><b>{{ comptes.etudiant }}</b></div>
+  <div class="d-flex justify-content-between py-1"><span>Candidats</span><b>{{ comptes.directeur }}</b></div>
+  <div class="d-flex justify-content-between py-1"><span>Administrateurs</span><b>{{ comptes.admin }}</b></div></div></div>
+<div class="col-lg-7"><div class="card pad h-100"><div class="card-title-line"><h2 class="h5 mb-0">Dernières actions</h2><a href="{% url 'adm:journal' %}">Tout le journal</a></div>
+  {% load ui %}{% for j in journal %}<div class="d-flex justify-content-between gap-3 py-1 border-top"><span>{{ j.action|action_label }} <span class="muted">{{ j.detail }}</span></span><span class="muted mono">{{ j.date|date:"d/m H:i" }}</span></div>{% empty %}<p class="muted mb-0">Aucune action enregistrée.</p>{% endfor %}</div></div></div>
+{% endif %}{% endblock %}

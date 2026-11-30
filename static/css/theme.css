@@ -1,0 +1,14 @@
+/* DIT Vote — palette. Trois couleurs : sarcelle (dominante), blanc, bleu marine.
+   C'est le seul fichier à modifier pour changer les couleurs de toute la plateforme. */
+:root {
+  --teal:        #0b7a84;   /* sarcelle : couleur dominante, symbole, boutons */
+  --teal-dark:   #085f67;   /* survol */
+  --teal-tint:   #e6f2f3;   /* fonds légers */
+  --navy:        #0b2545;   /* bleu marine : textes, menu de l'administration */
+  --navy-soft:   #14365f;
+  --white:       #ffffff;
+  --page:        #f4f8f9;   /* fond des pages */
+  --line:        #d3e2e5;   /* filets et bordures */
+  --muted:       #55707a;   /* texte secondaire */
+  --alert:       #b42318;   /* erreurs et refus uniquement */
+}

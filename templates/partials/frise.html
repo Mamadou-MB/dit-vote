@@ -1,0 +1,1 @@
+<div class="steps">{% for s in etapes %}<div class="step {{ s.etat }}"><div class="n">{% if s.etat == 'done' %}&#10003;{% else %}{{ s.n }}{% endif %}</div><h3>{{ s.libelle }}</h3><small>{{ s.sous }}</small><br><small class="mono">{{ s.debut|date:"d/m/Y H:i" }}</small></div>{% endfor %}</div>

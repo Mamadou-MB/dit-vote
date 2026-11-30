@@ -1,0 +1,1 @@
+{% if c.logo %}<img class="logo {{ taille }}" src="{{ c.logo.url }}" alt="Logo de la liste {{ c.nom }}">{% else %}<div class="logo {{ taille }} initiale" aria-hidden="true">{{ c.nom|slice:":1"|upper }}</div>{% endif %}

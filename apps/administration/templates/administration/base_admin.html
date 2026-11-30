@@ -1,0 +1,37 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Administration{% endblock %} - {{ plateforme }}</title>
+<meta name="description" content="Administration de {{ plateforme }} ({{ institution }}) : calendrier, candidats, électeurs, résultats, journal.">
+<meta name="theme-color" content="#0b2545">
+<link rel="icon" type="image/svg+xml" href="{% static 'img/dit-mark.svg' %}">
+{% if sass_built %}<link rel="stylesheet" href="{% static 'css/custom.css' %}">{% else %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">{% endif %}
+<link rel="stylesheet" href="{% static 'css/theme.css' %}"><link rel="stylesheet" href="{% static 'css/extra.css' %}">
+</head><body>
+{% with nm=request.resolver_match.url_name %}
+<div class="adm">
+  <aside class="adm-side">
+    <a class="brand" href="{% url 'adm:tableau' %}">{% include "partials/mark.html" with blanc=True %}<div><b>Administration</b><span>{{ plateforme }}</span></div></a>
+    <nav class="adm-nav" aria-label="Navigation de l’administration">
+      <a href="{% url 'adm:tableau' %}" class="{% if nm == 'tableau' %}active{% endif %}">Tableau de bord</a>
+      <div class="grp">Comptes</div>
+      <a href="{% url 'adm:demandes' %}" class="{% if nm == 'demandes' %}active{% endif %}">Demandes d’inscription{% if nb_demandes %}<em>{{ nb_demandes }}</em>{% endif %}</a>
+      <a href="{% url 'adm:candidats' %}" class="{% if nm == 'candidats' or nm == 'candidat_nouveau' or nm == 'candidat_detail' %}active{% endif %}">Candidats</a>
+      <a href="{% url 'adm:electeurs' %}" class="{% if nm == 'electeurs' or nm == 'electeur_nouveau' or nm == 'electeurs_import' %}active{% endif %}">Électeurs</a>
+      <div class="grp">Scrutin</div>
+      <a href="{% url 'adm:election' %}" class="{% if nm == 'election' or nm == 'election_nouvelle' %}active{% endif %}">Calendrier de l’élection</a>
+      <a href="{% url 'adm:resultats' %}" class="{% if nm == 'resultats' %}active{% endif %}">Résultats</a>
+      <a href="{% url 'adm:journal' %}" class="{% if nm == 'journal' %}active{% endif %}">Journal d’audit</a>
+    </nav>
+    <div class="adm-foot"><a href="{% url 'accueil' %}">Voir l’espace utilisateur</a><a href="{% url 'mot_de_passe' %}">Mon mot de passe</a>
+      <small>{{ user.nom_complet }}</small>
+      <form method="post" action="{% url 'logout' %}" class="mt-2">{% csrf_token %}<button class="btn btn-outline btn-sm w-100">Se déconnecter</button></form></div>
+  </aside>
+  <main class="adm-main">
+    <div class="adm-top"><h1>{% block titre %}{% endblock %}</h1><div class="d-flex gap-2 flex-wrap">{% block actions %}{% endblock %}</div></div>
+    {% for m in messages %}<div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags|default:'info' }}{% endif %} mt-2">{{ m }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endwith %}
+<script src="{% static 'js/app.js' %}" defer></script>
+</body></html>

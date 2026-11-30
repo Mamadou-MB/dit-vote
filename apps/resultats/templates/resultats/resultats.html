@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Suivi du scrutin - {{ plateforme }}{% endblock %}{% block content %}
+<div class="page-head"><h1>Suivi du scrutin</h1>{% if election %}<p>{{ election.nom }}</p>{% endif %}</div>
+{% if not election %}<div class="card pad text-center">Aucune élection n’est configurée.</div>{% else %}{% include "resultats/_suivi.html" %}{% endif %}
+{% endblock %}

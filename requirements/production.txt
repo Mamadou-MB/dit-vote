@@ -1,0 +1,6 @@
+-r base.txt
+gunicorn
+whitenoise
+psycopg[binary]>=3.2
+django-storages[s3]
+sentry-sdk

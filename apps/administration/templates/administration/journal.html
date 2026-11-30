@@ -1,0 +1,7 @@
+{% extends "administration/base_admin.html" %}{% load ui %}{% block titre %}Journal d’audit{% endblock %}
+{% block content %}<p class="muted">Trace de toutes les actions sensibles (comptes, validations, imports, exports). Le journal ne contient jamais le choix d’un électeur.</p>
+<form method="get" class="d-flex gap-2 mb-3"><input class="form-control" style="max-width:300px" name="q" value="{{ q }}" placeholder="Rechercher"><button class="btn btn-primary">Rechercher</button></form>
+<div class="card"><div class="table-responsive"><table class="table table-hover"><thead><tr><th class="ps-3">Date</th><th>Auteur</th><th>Action</th><th>Détail</th></tr></thead><tbody>
+{% for j in page %}<tr><td class="ps-3 mono">{{ j.date|date:"d/m/Y H:i" }}</td><td>{{ j.acteur.username|default:"système" }}</td><td>{{ j.action|action_label }}</td><td class="muted">{{ j.detail }}</td></tr>
+{% empty %}<tr><td colspan="4" class="text-center muted py-4">Aucune entrée.</td></tr>{% endfor %}</tbody></table></div></div>
+{% include "partials/pagination.html" %}{% endblock %}

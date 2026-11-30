@@ -1,0 +1,21 @@
+{% extends "administration/base_admin.html" %}{% block titre %}Électeurs{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{% url 'adm:electeur_nouveau' %}">Nouvel électeur</a><a class="btn btn-outline" href="{% url 'adm:electeurs_import' %}">Importer un fichier</a>{% endblock %}
+{% block content %}
+{% if sans_inscription %}<div class="card pad mb-3 d-flex flex-row justify-content-between align-items-center flex-wrap gap-2"><span><b>{{ sans_inscription }}</b> étudiant{{ sans_inscription|pluralize }} approuvé{{ sans_inscription|pluralize }} n’{{ sans_inscription|pluralize:"est,sont" }} pas encore inscrit{{ sans_inscription|pluralize }} sur la liste électorale.</span>
+  <form method="post" action="{% url 'adm:electeurs_inscrire' %}" class="m-0">{% csrf_token %}<button class="btn btn-primary btn-sm">Les inscrire maintenant</button></form></div>{% endif %}
+<form method="get" class="d-flex flex-wrap gap-2 mb-3">
+  <input class="form-control" style="max-width:260px" name="q" value="{{ q }}" placeholder="Matricule ou nom">
+  <select class="form-select" style="max-width:240px" name="filiere"><option value="">Toutes les filières</option>{% for f in filieres %}<option value="{{ f }}" {% if filiere == f %}selected{% endif %}>{{ f }}</option>{% endfor %}</select>
+  <select class="form-select" style="max-width:190px" name="compte"><option value="">Tous les comptes</option><option value="approuve" {% if compte == 'approuve' %}selected{% endif %}>Approuvés</option><option value="en_attente" {% if compte == 'en_attente' %}selected{% endif %}>En attente</option><option value="refuse" {% if compte == 'refuse' %}selected{% endif %}>Refusés</option></select>
+  <select class="form-select" style="max-width:170px" name="vote"><option value="">Vote : tous</option><option value="oui" {% if vote == 'oui' %}selected{% endif %}>Ont voté</option><option value="non" {% if vote == 'non' %}selected{% endif %}>N’ont pas voté</option></select>
+  <button class="btn btn-primary">Filtrer</button><a class="btn btn-outline" href="{% url 'adm:electeurs' %}">Réinitialiser</a></form>
+<p class="muted">La colonne « Vote » indique seulement si l’étudiant a voté, jamais pour qui : le bulletin est anonyme.</p>
+<div class="card"><div class="table-responsive"><table class="table table-hover"><thead><tr><th class="ps-3">Matricule</th><th>Nom</th><th>Filière</th><th>Compte</th><th>Liste électorale</th><th>Vote</th><th class="text-end pe-3">Actions</th></tr></thead><tbody>
+{% for u in page %}<tr><td class="ps-3 mono">{{ u.matricule }}</td><td>{{ u.last_name }} {{ u.first_name }}</td><td class="muted">{{ u.filiere|default:"-" }}</td>
+  <td>{% if u.statut == 'approuve' %}{% if u.is_active %}<span class="statut-ok">Approuvé</span>{% else %}<span class="statut-ko">Désactivé</span>{% endif %}{% elif u.statut == 'en_attente' %}<span class="statut-non">En attente</span>{% else %}<span class="statut-ko">Refusé</span>{% endif %}</td>
+  <td>{% if u.inscrit %}Inscrit{% else %}<span class="statut-non">Non inscrit</span>{% endif %}</td><td>{% if u.a_vote %}<span class="statut-ok">A voté</span>{% else %}<span class="statut-non">Non</span>{% endif %}</td>
+  <td class="text-end pe-3"><div class="d-flex gap-2 justify-content-end">
+    <form method="post" action="{% url 'adm:reinitialiser' u.pk %}" data-confirm="Générer un nouveau mot de passe temporaire pour {{ u.username }} ?" class="m-0">{% csrf_token %}<button class="btn btn-outline btn-sm">Mot de passe</button></form>
+    <form method="post" action="{% url 'adm:activation' u.pk %}" data-confirm="Confirmer ?" class="m-0">{% csrf_token %}<button class="btn btn-danger-outline btn-sm">{% if u.is_active %}Désactiver{% else %}Réactiver{% endif %}</button></form></div></td></tr>
+{% empty %}<tr><td colspan="7" class="text-center muted py-4">Aucun électeur ne correspond à la recherche.</td></tr>{% endfor %}</tbody></table></div></div>
+{% include "partials/pagination.html" %}{% endblock %}

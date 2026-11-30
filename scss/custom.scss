@@ -1,0 +1,41 @@
+// DIT Vote : thème clair. Couleurs : sarcelle (dominante), blanc, bleu marine.
+@import "bootstrap/scss/functions";
+
+$primary: #0b7a84;
+$secondary: #55707a;
+$success: #0b7a84;
+$info: #0b7a84;
+$warning: #0b2545;
+$danger: #b42318;
+$light: #f4f8f9;
+$dark: #0b2545;
+$body-bg: #f4f8f9;
+$body-color: #0b2545;
+$border-color: #d3e2e5;
+$font-family-sans-serif: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+$enable-shadows: false;
+$enable-gradients: false;
+$border-radius: .5rem;
+$card-border-color: #d3e2e5;
+$input-border-color: #b9cdd2;
+$input-focus-border-color: #0b7a84;
+$table-border-color: #d3e2e5;
+
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/card";
+@import "bootstrap/scss/alert";
+@import "bootstrap/scss/tables";
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";
