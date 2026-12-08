@@ -22,7 +22,7 @@ services:
       - key: ADMIN_URL
         value: gestion-xyz123/         # URL d'administration secrète
       - key: DB_NAME
-        fromDatabase: { name: dit-vote-db, property: name }
+        fromDatabase: { name: dit-vote-db, property: database }
       - key: DB_USER
         fromDatabase: { name: dit-vote-db, property: user }
       - key: DB_PASSWORD
