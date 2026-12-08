@@ -8,7 +8,7 @@ services:
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: free
-    region: frankfurt
+    region: oregon          # même region que la base PostgreSQL dit-vote-db
     healthCheckPath: /connexion/
     envVars:
       - key: DJANGO_SETTINGS_MODULE
