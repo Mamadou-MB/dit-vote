@@ -8,3 +8,5 @@ staticfiles/
 static/css/custom.css
 static/css/custom.css.map
 .env
+
+.vercel
